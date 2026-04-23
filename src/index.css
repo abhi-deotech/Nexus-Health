@@ -1,0 +1,259 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Outfit:wght@400;500;600;700;800&display=swap');
+
+/* ====================================================
+   Nexus Health — Global Design System
+   HIPAA-Compliant Healthcare Platform
+   ==================================================== */
+
+:root {
+  /* Healthcare Color Palette */
+  --sh-primary: #0066FF;
+  --sh-primary-light: #E8F0FE;
+  --sh-primary-dark: #0047B3;
+  --sh-accent: #00C9A7;
+  --sh-accent-light: #E6FAF5;
+  --sh-danger: #FF4757;
+  --sh-danger-light: #FFE8EA;
+  --sh-warning: #FFA502;
+  --sh-warning-light: #FFF4E0;
+  --sh-success: #2ED573;
+  --sh-success-light: #E8F8EF;
+
+  /* Neutral Palette */
+  --sh-bg: #F8FAFC;
+  --sh-surface: #FFFFFF;
+  --sh-border: #E2E8F0;
+  --sh-text-primary: #1A202C;
+  --sh-text-secondary: #64748B;
+  --sh-text-muted: #94A3B8;
+
+  /* HIPAA Compliance Colors */
+  --sh-hipaa-green: #10B981;
+  --sh-hipaa-amber: #F59E0B;
+  --sh-hipaa-red: #EF4444;
+  --sh-audit-bg: #F0F4FF;
+
+  /* Spacing */
+  --sh-radius-sm: 8px;
+  --sh-radius-md: 12px;
+  --sh-radius-lg: 18px;
+  --sh-radius-xl: 24px;
+
+  /* Shadows */
+  --sh-shadow-sm: 0 1px 3px rgba(0, 0, 0, 0.06);
+  --sh-shadow-md: 0 4px 12px rgba(0, 0, 0, 0.08);
+  --sh-shadow-lg: 0 12px 30px rgba(0, 0, 0, 0.1);
+  --sh-shadow-glow: 0 0 20px rgba(0, 102, 255, 0.15);
+
+  /* Transitions */
+  --sh-transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+body {
+  font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  background-color: var(--sh-bg);
+  color: var(--sh-text-primary);
+  margin: 0;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+h1, h2, h3, h4, .outfit {
+  font-family: 'Outfit', sans-serif;
+}
+
+/* ====================================================
+   Glassmorphism Utilities
+   ==================================================== */
+.glass {
+  background: rgba(255, 255, 255, 0.7);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border: 1px solid rgba(255, 255, 255, 0.3);
+}
+
+.glass-dark {
+  background: rgba(15, 23, 42, 0.8);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+/* ====================================================
+   Dashboard Stat Cards
+   ==================================================== */
+.stat-card {
+  background: var(--sh-surface);
+  border: 1px solid var(--sh-border);
+  border-radius: var(--sh-radius-lg);
+  padding: 1.5rem;
+  transition: var(--sh-transition);
+  position: relative;
+  overflow: hidden;
+  box-shadow: var(--sh-shadow-sm);
+}
+
+.stat-card::after {
+  content: '';
+  position: absolute;
+  top: 0;
+  right: 0;
+  width: 100px;
+  height: 100px;
+  background: radial-gradient(circle at top right, var(--sh-primary-light), transparent 70%);
+  opacity: 0.5;
+  pointer-events: none;
+}
+
+.stat-card:hover {
+  box-shadow: var(--sh-shadow-lg);
+  transform: translateY(-4px);
+  border-color: var(--sh-primary-light);
+}
+
+.stat-card-icon {
+  width: 52px;
+  height: 52px;
+  border-radius: var(--sh-radius-md);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.5rem;
+  margin-bottom: 1rem;
+}
+
+.stat-card-icon.blue { background: var(--sh-primary-light); color: var(--sh-primary); }
+.stat-card-icon.green { background: var(--sh-accent-light); color: var(--sh-accent); }
+.stat-card-icon.amber { background: var(--sh-warning-light); color: var(--sh-warning); }
+.stat-card-icon.red { background: var(--sh-danger-light); color: var(--sh-danger); }
+
+.stat-card-value {
+  font-family: 'Outfit', sans-serif;
+  font-size: 2rem;
+  font-weight: 700;
+  color: var(--sh-text-primary);
+  line-height: 1;
+}
+
+.stat-card-label {
+  font-size: 0.825rem;
+  font-weight: 600;
+  color: var(--sh-text-secondary);
+  text-transform: uppercase;
+  letter-spacing: 0.75px;
+  margin-top: 0.5rem;
+}
+
+/* ====================================================
+   Compliance Meter
+   ==================================================== */
+.compliance-meter {
+  background: var(--sh-surface);
+  border: 1px solid var(--sh-border);
+  border-radius: var(--sh-radius-xl);
+  padding: 2rem;
+  text-align: center;
+  box-shadow: var(--sh-shadow-md);
+}
+
+.compliance-score {
+  font-family: 'Outfit', sans-serif;
+  font-size: 3.5rem;
+  font-weight: 800;
+  background: linear-gradient(135deg, var(--sh-hipaa-green), var(--sh-accent));
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  line-height: 1;
+}
+
+/* ====================================================
+   Animations
+   ==================================================== */
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(10px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.animate-fade-in {
+  animation: fadeIn 0.4s ease-out forwards;
+}
+
+/* ====================================================
+   Audit & Compliance UI
+   ==================================================== */
+.audit-row {
+  background: var(--sh-surface);
+  border: 1px solid var(--sh-border);
+  border-radius: var(--sh-radius-md);
+  padding: 1rem;
+  transition: var(--sh-transition);
+  margin-bottom: 0.75rem;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.audit-row:hover {
+  border-color: var(--sh-primary);
+  background: var(--sh-audit-bg);
+  box-shadow: var(--sh-shadow-sm);
+}
+
+/* ====================================================
+   Landing Page Refined
+   ==================================================== */
+.landing-container {
+  min-height: 100vh;
+  background: radial-gradient(circle at top right, #1e293b, #0f172a);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 2rem;
+}
+
+.landing-card {
+  max-width: 540px;
+  padding: 4rem;
+  text-align: center;
+  border-radius: var(--sh-radius-xl);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  background: rgba(255, 255, 255, 0.03);
+  backdrop-filter: blur(24px);
+}
+
+.landing-card h1 {
+  font-size: 2.5rem;
+  color: white;
+  margin-bottom: 1.5rem;
+}
+
+.landing-card h1 span {
+  color: var(--sh-primary);
+}
+
+/* ====================================================
+   Medical Professional Utility
+   ==================================================== */
+.clinical-card {
+  border-left: 4px solid var(--sh-primary);
+  background: white;
+  padding: 1rem;
+  border-radius: 0 var(--sh-radius-md) var(--sh-radius-md) 0;
+  box-shadow: var(--sh-shadow-sm);
+}
+
+.vital-tag {
+  padding: 0.25rem 0.5rem;
+  border-radius: 4px;
+  font-weight: 700;
+  font-size: 0.75rem;
+}
+
+.vital-tag.normal { background: var(--sh-success-light); color: var(--sh-success); }
+.vital-tag.alert { background: var(--sh-danger-light); color: var(--sh-danger); }
